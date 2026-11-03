@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Lumen</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-row">
+    <a class="brand" href="#/home">Lumen</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#/home" data-route="home">Home</a>
+      <a href="#/looks" data-route="looks">Looks</a>
+      <a href="#/effects" data-route="effects">Effects</a>
+      <a href="#/run" data-route="run">Run sheet</a>
+      <a href="#/faders" data-route="faders">Faders</a>
+    </nav>
+    <div class="bar-end">
+      <button class="btn quiet help-btn" id="bar-help" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
+      <button class="btn bar-blackout" id="bar-blackout" type="button" aria-pressed="false">Blackout</button>
+      <a class="setup-link" href="#/setup" data-route="setup">Setup</a>
+    </div>
+  </div>
+  <div class="trans-row" id="transition" role="group" aria-label="Transition time"></div>
+</header>
+<div id="banner" class="banner" role="status" hidden></div>
+<main id="view" tabindex="-1"></main>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

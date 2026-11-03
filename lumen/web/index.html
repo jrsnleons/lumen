@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Lumen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23ff9a4d'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"@floating-ui/core":"/vendor/floating-ui-core.js"}}</script>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div id="app" class="app" data-chrome="full">
+  <header class="toolbar" id="toolbar"></header>
+  <aside class="groups" id="groups" aria-label="Groups"></aside>
+  <main class="work" id="work" tabindex="-1"></main>
+  <footer class="execbar" id="execbar"></footer>
+</div>
+<div id="layer"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="banner" class="banner" role="status" hidden></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

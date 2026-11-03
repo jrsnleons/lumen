@@ -1,0 +1,33 @@
+{
+  "_note": "Measured 2026-10-29 with the CR-N300 camera (zoomed-out view). Pars in each group share one DMX address, so each group acts as one light.",
+  "interface": { "type": "open-dmx", "port": "/dev/cu.usbserial-10", "usb": "0403:6001 FTDI" },
+  "camera": { "model": "Canon CR-N300", "host": "192.168.254.122", "snapshot": "/-wvhttp-01-/image.cgi", "ndi": "LWNRA-PTZ_CAM (Channel 1)" },
+  "profiles": [
+    { "id": "par-7ch", "name": "LED Par 7ch (D R G B W Strobe Mode)",
+      "channels": [
+        { "offset": 0, "attr": "intensity" },
+        { "offset": 1, "attr": "red" },
+        { "offset": 2, "attr": "green" },
+        { "offset": 3, "attr": "blue" },
+        { "offset": 4, "attr": "white" },
+        { "offset": 5, "attr": "strobe", "default": 0, "note": "255 blacks the light out; 0 = open" },
+        { "offset": 6, "attr": "mode", "default": 0, "note": "255 = built-in program (dim purple); 0 = manual" }
+      ] },
+    { "id": "par-dgrb-6ch", "name": "LED Par (D R G B, ch5 unknown, ch6 kill)",
+      "channels": [
+        { "offset": 0, "attr": "intensity" },
+        { "offset": 1, "attr": "red" },
+        { "offset": 2, "attr": "green" },
+        { "offset": 3, "attr": "blue" },
+        { "offset": 4, "attr": "other", "default": 0, "note": "no visible effect" },
+        { "offset": 5, "attr": "strobe", "default": 0, "note": "255 blacks the light out" }
+      ] }
+  ],
+  "fixtures": [
+    { "id": "center", "name": "Center truss (8 pars)", "profileId": "par-7ch", "address": 1, "scannerButton": 1, "position": { "x": 0.48, "y": 0.17 }, "groups": ["center"] },
+    { "id": "sides", "name": "Side pars (3 left + 3 right)", "profileId": "par-dgrb-6ch", "address": 17, "scannerButton": 2, "position": { "x": 0.5, "y": 0.16 }, "groups": ["sides"] },
+    { "id": "floor", "name": "Floor uplights (wall washes behind stage)", "profileId": "par-7ch", "address": 33, "scannerButton": 3, "position": { "x": 0.55, "y": 0.55 }, "groups": ["floor"],
+      "notes": "ch38 strobe: any value above 0 strobes. ch39 program: about 10 is still manual, 100+ is a built-in colour (red)." }
+  ],
+  "unused": "Channels 40-512 showed no response. A full-block test hides these lights because ch39 at 255 blacks them out."
+}

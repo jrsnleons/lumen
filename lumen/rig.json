@@ -1,0 +1,263 @@
+{
+  "_note": "Measured 2026-10-29. In grouped mode the pars in each group share one DMX address, so each group acts as one light. 'pars' is the individual address plan.",
+  "interface": {
+    "type": "open-dmx",
+    "port": "/dev/cu.usbserial-10",
+    "usb": "0403:6001 FTDI"
+  },
+  "profiles": [
+    {
+      "id": "par-7ch",
+      "name": "LED Par 7ch (D R G B W Strobe Mode)",
+      "channels": [
+        {
+          "offset": 0,
+          "attr": "intensity"
+        },
+        {
+          "offset": 1,
+          "attr": "red"
+        },
+        {
+          "offset": 2,
+          "attr": "green"
+        },
+        {
+          "offset": 3,
+          "attr": "blue"
+        },
+        {
+          "offset": 4,
+          "attr": "white"
+        },
+        {
+          "offset": 5,
+          "attr": "strobe",
+          "default": 0,
+          "note": "255 blacks the light out; 0 = open"
+        },
+        {
+          "offset": 6,
+          "attr": "mode",
+          "default": 0,
+          "note": "255 = built-in program (dim purple); 0 = manual"
+        }
+      ]
+    },
+    {
+      "id": "par-dgrb-6ch",
+      "name": "LED Par (D R G B, ch5 unknown, ch6 kill)",
+      "channels": [
+        {
+          "offset": 0,
+          "attr": "intensity"
+        },
+        {
+          "offset": 1,
+          "attr": "red"
+        },
+        {
+          "offset": 2,
+          "attr": "green"
+        },
+        {
+          "offset": 3,
+          "attr": "blue"
+        },
+        {
+          "offset": 4,
+          "attr": "other",
+          "default": 0,
+          "note": "no visible effect"
+        },
+        {
+          "offset": 5,
+          "attr": "strobe",
+          "default": 0,
+          "note": "255 blacks the light out"
+        }
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "center",
+      "name": "Center truss (8 pars)",
+      "profileId": "par-7ch",
+      "address": 1,
+      "scannerButton": 1,
+      "position": {
+        "x": 0.48,
+        "y": 0.17
+      },
+      "groups": [
+        "center"
+      ]
+    },
+    {
+      "id": "sides",
+      "name": "Side pars (3 left + 3 right)",
+      "profileId": "par-dgrb-6ch",
+      "address": 17,
+      "scannerButton": 2,
+      "position": {
+        "x": 0.5,
+        "y": 0.16
+      },
+      "groups": [
+        "sides"
+      ]
+    },
+    {
+      "id": "floor",
+      "name": "Floor uplights (wall washes behind stage)",
+      "profileId": "par-7ch",
+      "address": 33,
+      "scannerButton": 3,
+      "position": {
+        "x": 0.55,
+        "y": 0.55
+      },
+      "groups": [
+        "floor"
+      ],
+      "notes": "ch38 strobe: any value above 0 strobes. ch39 program: about 10 is still manual, 100+ is a built-in colour (red)."
+    }
+  ],
+  "unused": "Channels 40-512 showed no response. A full-block test hides these lights because ch39 at 255 blacks them out.",
+  "pars": [
+    {
+      "id": "c1",
+      "name": "C1",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 1
+    },
+    {
+      "id": "c2",
+      "name": "C2",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 8
+    },
+    {
+      "id": "c3",
+      "name": "C3",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 15
+    },
+    {
+      "id": "c4",
+      "name": "C4",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 22
+    },
+    {
+      "id": "c5",
+      "name": "C5",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 29
+    },
+    {
+      "id": "c6",
+      "name": "C6",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 36
+    },
+    {
+      "id": "c7",
+      "name": "C7",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 43
+    },
+    {
+      "id": "c8",
+      "name": "C8",
+      "section": "C",
+      "profileId": "par-7ch",
+      "address": 50
+    },
+    {
+      "id": "l1",
+      "name": "L1",
+      "section": "L",
+      "profileId": "par-dgrb-6ch",
+      "address": 57
+    },
+    {
+      "id": "l2",
+      "name": "L2",
+      "section": "L",
+      "profileId": "par-dgrb-6ch",
+      "address": 63
+    },
+    {
+      "id": "l3",
+      "name": "L3",
+      "section": "L",
+      "profileId": "par-dgrb-6ch",
+      "address": 69
+    },
+    {
+      "id": "r1",
+      "name": "R1",
+      "section": "R",
+      "profileId": "par-dgrb-6ch",
+      "address": 75
+    },
+    {
+      "id": "r2",
+      "name": "R2",
+      "section": "R",
+      "profileId": "par-dgrb-6ch",
+      "address": 81
+    },
+    {
+      "id": "r3",
+      "name": "R3",
+      "section": "R",
+      "profileId": "par-dgrb-6ch",
+      "address": 87
+    },
+    {
+      "id": "u1",
+      "name": "U1",
+      "section": "U",
+      "profileId": "par-7ch",
+      "address": 93
+    },
+    {
+      "id": "u2",
+      "name": "U2",
+      "section": "U",
+      "profileId": "par-7ch",
+      "address": 100
+    },
+    {
+      "id": "u3",
+      "name": "U3",
+      "section": "U",
+      "profileId": "par-7ch",
+      "address": 107
+    },
+    {
+      "id": "u4",
+      "name": "U4",
+      "section": "U",
+      "profileId": "par-7ch",
+      "address": 114
+    },
+    {
+      "id": "u5",
+      "name": "U5",
+      "section": "U",
+      "profileId": "par-7ch",
+      "address": 121
+    }
+  ]
+}
